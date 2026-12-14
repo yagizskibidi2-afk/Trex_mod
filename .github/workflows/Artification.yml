@@ -1,6 +1,4 @@
-yaml
-22 satır
-name: Build and Upload Artifact
+name: Build Minecraft Mod
 
 on:
   push:
@@ -14,11 +12,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Create sample file
-        run: echo "Hello" > output.txt
+      - name: Setup Java JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
 
-      - name: Upload artifact
+      - name: Grant gradlew permission
+        run: chmod +x gradlew
+
+      - name: Build mod
+        run: ./gradlew build
+
+      - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: my-artifact
-          path: output.txt
+          name: minecraft-mod-jar
+          path: build/libs/*.jar
